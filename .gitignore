@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+.env
+data/v2/
+*.duckdb
+*.duckdb.wal
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
