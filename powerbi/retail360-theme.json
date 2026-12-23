@@ -1,0 +1,19 @@
+{
+  "name": "Retail360 Enterprise",
+  "dataColors": [
+    "#2563EB",
+    "#0D9488",
+    "#F59E0B",
+    "#7C3AED",
+    "#DC2626",
+    "#64748B",
+    "#0891B2",
+    "#16A34A"
+  ],
+  "background": "#F1F5F9",
+  "foreground": "#14263D",
+  "tableAccent": "#2563EB",
+  "good": "#16A34A",
+  "neutral": "#F59E0B",
+  "bad": "#DC2626"
+}
