@@ -1,0 +1,142 @@
+{
+  "platform": "Retail360 V2",
+  "dataset_type": "Synthetic US retail",
+  "dataset_rows": 1000000,
+  "benchmark_engine": "DuckDB",
+  "duckdb_version": "2.0.1",
+  "threads": 4,
+  "repeats": 7,
+  "methodology": "Identical SQL workloads and logical data across three representations, warm-up, rotated execution order, median latency including result materialization. Native tables are prebuilt; CSV and Parquet are queried directly.",
+  "database_build_seconds": 0.9057,
+  "parquet_export_seconds": 0.2983,
+  "storage_mib": {
+    "csv": 74.7639,
+    "parquet": 17.1973,
+    "duckdb": 25.0117
+  },
+  "storage_reduction_pct": {
+    "parquet_vs_csv": 77.0,
+    "duckdb_vs_csv": 66.55
+  },
+  "table_validation": {
+    "DimDate": {
+      "row_counts": {
+        "csv": 1096,
+        "parquet": 1096,
+        "duckdb": 1096
+      },
+      "verified": true
+    },
+    "DimCustomer": {
+      "row_counts": {
+        "csv": 100000,
+        "parquet": 100000,
+        "duckdb": 100000
+      },
+      "verified": true
+    },
+    "DimProduct": {
+      "row_counts": {
+        "csv": 2000,
+        "parquet": 2000,
+        "duckdb": 2000
+      },
+      "verified": true
+    },
+    "DimGeography": {
+      "row_counts": {
+        "csv": 50,
+        "parquet": 50,
+        "duckdb": 50
+      },
+      "verified": true
+    },
+    "DimChannel": {
+      "row_counts": {
+        "csv": 4,
+        "parquet": 4,
+        "duckdb": 4
+      },
+      "verified": true
+    },
+    "DimPayment": {
+      "row_counts": {
+        "csv": 5,
+        "parquet": 5,
+        "duckdb": 5
+      },
+      "verified": true
+    },
+    "FactSales": {
+      "row_counts": {
+        "csv": 1000000,
+        "parquet": 1000000,
+        "duckdb": 1000000
+      },
+      "verified": true
+    }
+  },
+  "verified_workloads": 6,
+  "results": [
+    {
+      "workload": "executive_summary",
+      "verified": true,
+      "result_rows": 1,
+      "csv_median_ms": 325.7365,
+      "parquet_median_ms": 42.4009,
+      "duckdb_median_ms": 23.3192,
+      "parquet_speedup_vs_csv": 7.68,
+      "duckdb_speedup_vs_csv": 13.97
+    },
+    {
+      "workload": "monthly_performance",
+      "verified": true,
+      "result_rows": 36,
+      "csv_median_ms": 281.8299,
+      "parquet_median_ms": 34.8417,
+      "duckdb_median_ms": 25.9513,
+      "parquet_speedup_vs_csv": 8.09,
+      "duckdb_speedup_vs_csv": 10.86
+    },
+    {
+      "workload": "category_profitability",
+      "verified": true,
+      "result_rows": 8,
+      "csv_median_ms": 227.2208,
+      "parquet_median_ms": 17.6051,
+      "duckdb_median_ms": 6.5241,
+      "parquet_speedup_vs_csv": 12.91,
+      "duckdb_speedup_vs_csv": 34.83
+    },
+    {
+      "workload": "regional_performance",
+      "verified": true,
+      "result_rows": 50,
+      "csv_median_ms": 231.1892,
+      "parquet_median_ms": 33.6339,
+      "duckdb_median_ms": 21.6353,
+      "parquet_speedup_vs_csv": 6.87,
+      "duckdb_speedup_vs_csv": 10.69
+    },
+    {
+      "workload": "channel_performance",
+      "verified": true,
+      "result_rows": 4,
+      "csv_median_ms": 226.6033,
+      "parquet_median_ms": 35.3564,
+      "duckdb_median_ms": 17.1472,
+      "parquet_speedup_vs_csv": 6.41,
+      "duckdb_speedup_vs_csv": 13.22
+    },
+    {
+      "workload": "repeat_customer_analysis",
+      "verified": true,
+      "result_rows": 2,
+      "csv_median_ms": 224.3679,
+      "parquet_median_ms": 31.6972,
+      "duckdb_median_ms": 23.3734,
+      "parquet_speedup_vs_csv": 7.08,
+      "duckdb_speedup_vs_csv": 9.6
+    }
+  ]
+}
